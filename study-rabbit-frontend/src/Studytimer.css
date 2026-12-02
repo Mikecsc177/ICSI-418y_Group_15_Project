@@ -149,3 +149,276 @@
   margin-top: 24px;
   font-size: 15px;
 }
+
+
+/* Study Rabbit custom timer design */
+
+/* Page layout and typography */
+
+.timer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.timer h1 {
+  text-align: center;
+  width: 100%;
+  margin: 20px auto 28px;
+  font-family: var(--heading, Georgia, serif);
+  color: var(--accent, #d4b77b);
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.timer__form {
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Timer settings card */
+
+.timer__settings {
+  order: 1;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--surface, #252525);
+  border: 1px solid var(--border, #3d3932);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.timer__settings h2 {
+  font-family: var(--heading, Georgia, serif);
+  font-size: 26px;
+  color: var(--accent, #d4b77b);
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.timer__modes {
+  margin-bottom: 20px;
+}
+
+.timer__fields {
+  border-top: 1px solid var(--border, #3d3932);
+  padding-top: 20px;
+  gap: 30px;
+}
+
+.timer__field input {
+  width: 90px;
+}
+
+/* Current study or break phase */
+
+.timer__phase {
+  order: 2;
+  margin: 0;
+  text-align: center;
+}
+
+.timer__phase:empty {
+  display: none;
+}
+
+/* Countdown and rabbit display */
+
+.timer__display {
+  order: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  background: #45413b;
+  border: 1px solid var(--border, #3d3932);
+  border-radius: 16px;
+}
+
+/* Circular countdown */
+
+.timer__clock {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 280px;
+  height: 280px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border-color: transparent;
+  font-family: var(--heading, Georgia, serif);
+  font-size: 68px;
+  margin: 0;
+}
+
+/* Decorative gold timer ring */
+
+.timer__clock::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #423827,
+    #8e7951,
+    #f5dfaa,
+    #d4b77b,
+    #423827
+  );
+  z-index: -2;
+}
+
+.timer__clock::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: #45413b;
+  z-index: -1;
+}
+
+/* Animated timer glow */
+
+.timer__form:has(
+  .timer__primary:focus
+) .timer__clock {
+  transition: box-shadow 0.3s ease;
+}
+
+.timer__form:has(
+  .timer__primary[type="button"]
+) .timer__clock {
+  animation: timer-glow 4s ease-in-out infinite;
+}
+
+@keyframes timer-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(212, 183, 123, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 35px rgba(212, 183, 123, 0.35);
+  }
+}
+
+.timer__clock--done::before {
+  background: var(--success, #86c9a5);
+}
+
+/* Animated rabbit mascot */
+
+.timer__mascot {
+  width: 320px;
+  height: 280px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer__rabbit {
+  width: 320px;
+  height: 320px;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Timer controls */
+
+.timer__actions {
+  order: 4;
+  margin: 0;
+}
+
+.timer__actions button {
+  transition: background 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.timer__actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 183, 123, 0.15);
+}
+
+.timer__actions button:active {
+  transform: scale(0.97);
+}
+
+.timer__notice {
+  order: 5;
+}
+
+/* Responsive mobile layout */
+
+@media (max-width: 650px) {
+  .timer h1 {
+    font-size: 38px;
+  }
+
+  .timer__settings {
+    padding: 20px 12px;
+  }
+
+  .timer__fields {
+    gap: 16px;
+  }
+
+  .timer__display {
+    flex-direction: column-reverse;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .timer__clock {
+    width: 220px;
+    height: 220px;
+    font-size: 52px;
+  }
+
+  .timer__mascot {
+    width: 240px;
+    height: 180px;
+  }
+
+  .timer__rabbit {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .timer__form:has(
+    .timer__primary[type="button"]
+  ) .timer__clock {
+    animation: none;
+  }
+
+  .timer__form:has(
+    .timer__primary:focus
+  ) .timer__clock,
+  .timer__actions button {
+    transition: none;
+  }
+
+  .timer__actions button:hover,
+  .timer__actions button:active {
+    transform: none;
+  }
+
+  .timer__rabbit {
+    visibility: hidden;
+  }
+}

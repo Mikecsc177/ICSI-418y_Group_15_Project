@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './Studytimer.css'
+import thinkRabbit from './assets/think.gif'
+import breakRabbit from './assets/break.gif'
+import idleRabbit from './assets/idle.gif'
 
 export const TIMER_MODES = [
   {
@@ -308,23 +311,25 @@ export default function Studytimer({ onSessionEnd }) {
       <h1>Study Timer</h1>
 
       <form className="timer__form" onSubmit={handleStart} noValidate>
-        <fieldset className="timer__modes" disabled={isActive}>
-          <legend>Mode</legend>
-          <div className="timer__mode-options">
-            {TIMER_MODES.map(option => (
-              <label key={option.id} className="timer__mode">
-                <input
-                  type="radio"
-                  name="timer-mode"
-                  value={option.id}
-                  checked={modeId === option.id}
-                  onChange={() => handleModeChange(option.id)}
-                />
-                <span>{option.label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <div className="timer__settings">
+          <h2>Timer Settings</h2>
+          <fieldset className="timer__modes" disabled={isActive}>
+            <legend>Mode</legend>
+            <div className="timer__mode-options">
+              {TIMER_MODES.map(option => (
+                <label key={option.id} className="timer__mode">
+                  <input
+                    type="radio"
+                    name="timer-mode"
+                    value={option.id}
+                    checked={modeId === option.id}
+                    onChange={() => handleModeChange(option.id)}
+                  />
+                  <span>{option.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         <p className="timer__mode-hint">{mode.description}</p>
 
         <div className="timer__fields">
@@ -340,9 +345,11 @@ export default function Studytimer({ onSessionEnd }) {
             />
           ))}
         </div>
+        </div>
 
         <p className="timer__phase">{phaseText(currentPhase, plan ? plan.rounds : 0)}</p>
 
+        <div className = "timer__display">
         <p
           role="timer"
           aria-label="Time remaining"
@@ -350,6 +357,27 @@ export default function Studytimer({ onSessionEnd }) {
         >
           {formatTime(clockMs)}
         </p>
+
+        <div className="timer__mascot">
+          <img
+            className="timer__rabbit"
+            src={
+              status === 'idle' || status === 'paused'
+                ? idleRabbit
+                : currentPhase?.kind === 'break' || status === 'done'
+                  ? breakRabbit
+                  : thinkRabbit
+            }
+            alt={
+              status === 'idle' || status === 'paused'
+                ? 'Rabbit relaxing'
+                : currentPhase?.kind === 'break' || status === 'done'
+                  ? 'Rabbit enjoying a break'
+                  : 'Rabbit concentrating'
+            }
+          />
+        </div>
+        </div>
 
         <div className="timer__actions">
           {!isActive && (

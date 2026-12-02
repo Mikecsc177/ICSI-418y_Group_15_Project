@@ -60,7 +60,12 @@ export default function App() {
   }
 
   if (page === 'timer') {
-    return <Studytimer />
+    return (
+      <>
+      <Navbar />
+      <Studytimer />
+      </>
+    );
   }
 
   return (

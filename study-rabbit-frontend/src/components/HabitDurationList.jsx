@@ -27,8 +27,6 @@ function HabitDurationList({
 
   return (
     <section className="habit-duration-list">
-      <h2>My Habits</h2>
-
       {habits.length === 0 && (
         <p>No habits available. Add a habit to get started.</p>
       )}

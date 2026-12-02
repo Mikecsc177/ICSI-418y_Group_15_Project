@@ -2,32 +2,7 @@
 import { useState } from "react";
 import HabitDurationList from "../components/HabitDurationList";
 
-function HabitTracker() {
-  // Temporary habits for testing
-  const [habits] = useState([
-        {
-            id: "1",
-            name: "Reading",
-            startMonth: "2026-10",
-            endMonth: "2026-12",
-            color: "#2ea44f",
-        },
-        {
-            id: "2",
-            name: "Programming",
-            startMonth: "2026-11",
-            endMonth: "2027-02",
-            color: "#3b82f6",
-        },
-        {
-            id: "3",
-            name: "Review Lecture Notes",
-            startMonth: "2026-12",
-            endMonth: "2027-01",
-            color: "#a855f7",
-        },
-    ]);
-
+function HabitTracker({habits = [] }) {
   // Store recorded duration entries
   const [durationEntries, setDurationEntries] = useState([]);
   const [selectedHabitDate, setSelectedHabitDate] = useState(null);
@@ -56,7 +31,7 @@ function HabitTracker() {
     }
 
   return (
-    <main className="habit-tracker">
+    <section className="habit-tracker">
         <h1>Record Habit Duration</h1>
         <p>Select a date on a habit calender to record or view your activity</p>
         <HabitDurationList
@@ -67,7 +42,7 @@ function HabitTracker() {
             onCloseForm={handleCloseForm}
             onAddDuration={handleAddDuration}
         />
-    </main>
+    </section>
   );
 }
 

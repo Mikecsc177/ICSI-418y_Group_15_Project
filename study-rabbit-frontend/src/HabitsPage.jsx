@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import HabitTracker from './pages/HabitTracker'
 
 const defaultColor = '#5275a8'
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' })
@@ -105,6 +106,8 @@ export default function HabitsPage() {
           ))}
         </ul>
       )}
+
+      <HabitTracker habits={habits} />
     </main>
   )
 }

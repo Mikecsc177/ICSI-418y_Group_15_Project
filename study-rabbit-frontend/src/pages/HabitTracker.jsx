@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import HabitDurationList from "../components/HabitDurationList";
+import "../components/HabitTracker.css";
 
 function HabitTracker({habits = [] }) {
   // Store recorded duration entries

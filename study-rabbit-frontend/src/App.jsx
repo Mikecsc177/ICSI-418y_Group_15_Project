@@ -8,10 +8,34 @@ import RegisterPage from './RegisterPage'
 export default function App() {
   const [message, setMessage] = useState('')
   const [page, setPage] = useState('login')
+  const [saving, setSaving] = useState(false)
 
-  function handleLogin(event) {
+  async function handleLogin(event) {
     event.preventDefault()
-    setMessage('Login is waiting for the backend connection.')
+    const form = new FormData(event.currentTarget)
+    setSaving(true)
+    setMessage('')
+    try {
+      const response = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: form.get('email').trim(),
+          password: form.get('password'),
+      }),
+    })
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok) {
+        setMessage(typeof data?.error === 'string' ? data.error : 'Login failed. Please try again.')
+        return
+    }
+    localStorage.setItem('token', data.token)
+    setPage('habits')
+    } catch {
+      setMessage('Could not reach the Study Rabbit server. Please try again later.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   if (page === 'register') {

@@ -3,7 +3,7 @@ const HabitLog = require('../models/HabitLog');
 
 
 const { HttpError, asyncHandler } = require('../middleware/errorHandler');
-const { isObjectId, validateHabit } = require('../utils/validators');
+const { isObjectId, validateHabit, validateMonthRange } = require('../utils/validators');
 
 // if it belongs to the logged-in user
 async function findOwnedHabit(req) {
@@ -19,6 +19,9 @@ const habitDto = (h, totalMins = 0) => ({
   name: h.name,
   description: h.description,
   isActive: h.isActive,
+  startMonth: h.startMonth || null,
+  endMonth: h.endMonth || null,
+  color: h.color || '#ffffff', // default color
   createdAt: h.createdAt,
   totalMins,
 });
@@ -48,6 +51,9 @@ exports.createHabit = asyncHandler(async (req, res) => {
     user: req.user.id,
     name: req.body.name.trim(),
     description: req.body.description ? String(req.body.description).trim() : '',
+    startMonth: req.body.startMonth || null,
+    endMonth: req.body.endMonth || null,
+    ...(req.body.color ? { color: String(req.body.color).toLowerCase() } : {}), // build/clean properties for obj + conditional add
   });
   res.status(201).json({ habit: habitDto(habit, 0) });
 });
@@ -61,6 +67,16 @@ exports.updateHabit = asyncHandler(async (req, res) => {
   if (req.body.name !== undefined) habit.name = req.body.name.trim();
   if (req.body.description !== undefined) habit.description = String(req.body.description).trim();
   if (typeof req.body.isActive === 'boolean') habit.isActive = req.body.isActive;
+  // color, month
+  if (req.body.startMonth !== undefined) habit.startMonth = req.body.startMonth || null;
+  if (req.body.endMonth !== undefined) habit.endMonth = req.body.endMonth || null;
+  if (req.body.color !== undefined) habit.color = String(req.body.color).toLowerCase();
+
+  // only save the result if combined
+
+  const rangeError = validateMonthRange(habit.startMonth, habit.endMonth);
+  if (rangeError) throw new HttpError(400, rangeError);
+
   await habit.save();
 
   res.json({ habit: habitDto(habit, await HabitLog.totalForHabit(habit._id)) });

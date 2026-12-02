@@ -1,0 +1,174 @@
+.habits-page {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.habits-page > h1 {
+    font-size: 42px;
+    margin-bottom: 28px;
+}
+
+.habits-page > .habit-tracker {
+    max-width: 100%;
+    padding: 32px 0;
+}
+
+@media (max-width: 600px) {
+    .habits-page {
+        padding: 24px 16px;
+    }
+
+    .habits-page > h1 {
+        font-size: 32px;
+    }
+}
+
+/* Add and Edit Habit forms */
+
+.habit-management-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+.habit-management-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.habit-management-form label:first-child {
+    flex: 1;
+    min-width: 200px;
+}
+
+.habit-management-form input {
+    width: 100%;
+    height: 44px;
+}
+
+.habit-management-form input[type="month"] {
+    min-width: 150px;
+}
+
+.habit-management-form input[type="color"] {
+    width: 48px;
+    height: 44px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.habit-management-form button {
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+.habit-management-form button[type="button"] {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.habit-management-form button[type="button"]:hover {
+    background: var(--accent-bg);
+}
+
+.habit-management-form [role="alert"] {
+    width: 100%;
+    margin: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .habit-management-form {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .habit-management-form label:first-child {
+        min-width: 0;
+    }
+
+    .habit-management-form button {
+        width: 100%;
+    }
+}
+
+/* Habit management list */
+
+.habit-management-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.habit-management-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+}
+
+.habit-management-item strong {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.habit-management-item > span {
+    color: var(--text-muted);
+}
+
+.habit-management-item > button {
+    margin-left: auto;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.habit-management-item > button:hover {
+    background: var(--accent-bg);
+}
+
+.habit-management-item > .habit-management-form {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.habits-page > p {
+    color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+    .habit-management-item {
+        padding: 14px;
+    }
+
+    .habit-management-item > button {
+        width: 100%;
+        margin-left: 0;
+    }
+}

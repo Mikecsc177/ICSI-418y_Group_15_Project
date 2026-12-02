@@ -5,7 +5,8 @@
 
 :root {
   /* Website color palette */
-  --bg: #1c1c1c;
+  --bg: #141414;
+  --navbar-bg: #1c1c1c;
   --surface: #252525;
   --input-bg: #303030;
 
@@ -337,6 +338,7 @@ code {
   flex-direction: column;
   align-items: center;
   padding: 70px 24px 40px;
+  background: var(--navbar-bg);
 }
 
 .login-page .study-rabbit-logo {
@@ -404,3 +406,5 @@ code {
     max-width: 280px;
   }
 }
+
+

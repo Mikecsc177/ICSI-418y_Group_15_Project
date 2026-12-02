@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import HabitsPage from './HabitsPage'
 import studyRabbitLogo from './assets/study-rabbit-logo.webp'
-
+import Navbar from './components/Navbar'
 import RegisterPage from './RegisterPage'
 
 export default function App() {
@@ -26,7 +26,12 @@ export default function App() {
   }
 
   if (page === 'habits') {
-    return <HabitsPage />
+    return (
+      <>
+        <Navbar />
+        <HabitsPage />
+      </>
+    )
   }
 
   return (

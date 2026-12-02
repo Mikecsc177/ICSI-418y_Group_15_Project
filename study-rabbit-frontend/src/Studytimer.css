@@ -1,0 +1,151 @@
+.timer {
+  padding: 0 20px 48px;
+}
+
+.timer__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.timer__modes {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.timer__modes legend {
+  padding: 0;
+  margin: 0 auto 8px;
+}
+
+.timer__mode-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.timer__mode {
+  position: relative;
+}
+
+.timer__mode input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.timer__mode span {
+  display: block;
+  padding: 8px 16px;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 999px;
+  color: var(--text-h, inherit);
+}
+
+.timer__mode input:checked + span {
+  background: var(--accent-bg, rgba(170, 59, 255, 0.1));
+  border-color: var(--accent, #aa3bff);
+}
+
+.timer__mode input:focus-visible + span {
+  outline: 2px solid var(--accent, #aa3bff);
+  outline-offset: 2px;
+}
+
+.timer__modes:disabled .timer__mode span {
+  opacity: 0.5;
+}
+
+.timer__modes:disabled .timer__mode input {
+  cursor: default;
+}
+
+.timer__mode-hint {
+  max-width: 36ch;
+  font-size: 15px;
+}
+
+.timer__fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.timer__field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer__field input {
+  width: 8ch;
+  text-align: center;
+}
+
+.timer__phase {
+  min-height: 1.5em;
+  margin-bottom: -8px;
+  color: var(--text-h, inherit);
+}
+
+.timer__clock {
+  margin: 8px 0;
+  font-size: clamp(64px, 18vw, 120px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-h, inherit);
+}
+
+.timer__clock--done {
+  color: var(--accent, #aa3bff);
+}
+
+.timer__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.timer__actions button {
+  padding: 10px 22px;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h, inherit);
+  font: inherit;
+  cursor: pointer;
+}
+
+.timer__actions button.timer__primary {
+  background: var(--text-h, #08060d);
+  border-color: var(--text-h, #08060d);
+  color: var(--bg, #fff);
+}
+
+.timer__actions button:focus-visible {
+  outline: 2px solid var(--accent, #aa3bff);
+  outline-offset: 2px;
+}
+
+.timer__error {
+  color: #c0262d;
+}
+
+.timer__notice {
+  min-height: 1.5em;
+}
+
+.timer__hint {
+  margin-top: 24px;
+  font-size: 15px;
+}

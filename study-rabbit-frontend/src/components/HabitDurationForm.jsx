@@ -14,11 +14,14 @@ function HabitDurationForm({
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [saving, setSaving] = useState(false);
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+
+    if (saving) return; 
 
     setError("");
     setSuccess("");
@@ -49,7 +52,21 @@ function HabitDurationForm({
       notes: notes.trim(),
     };
 
-    onAddDuration(newEntry);
+    setSaving(true);
+
+    try {
+        const saved = await onAddDuration(newEntry);
+
+        if (!saved) {
+            setError("Unable to save duration. Please try again.");
+            return;
+        }
+    } catch (err) {
+        setError(err.message || "Failed to record duration.");
+        return;
+    } finally {
+        setSaving(false);
+    }
 
     if (onCloseForm) {
       onCloseForm();
@@ -81,7 +98,7 @@ function HabitDurationForm({
             id="habit"
             value={habitId}
             onChange={(event) => setHabitId(event.target.value)}
-            disabled={!!selectedHabit}
+            disabled={!!selectedHabit || saving}
             required
           >
             <option value="">Select a habit</option>
@@ -102,7 +119,7 @@ function HabitDurationForm({
             value={date}
             max={today}
             onChange={(event) => setDate(event.target.value)}
-            disabled={!!selectedDate}
+            disabled={!!selectedDate || saving}
             required
           />
         </div>
@@ -131,10 +148,16 @@ function HabitDurationForm({
           />
         </div>
 
-        <button type="submit">Record Duration</button>
+        <button type="submit" disabled={saving}>
+            {saving ? "Saving..." : "Record Duration"}
+        </button>
 
         {onCloseForm && (
-            <button type="button" onClick={onCloseForm}>
+            <button
+                type="button"
+                onClick={onCloseForm}
+                disabled={saving}
+            >
                 Cancel
             </button>
         )}

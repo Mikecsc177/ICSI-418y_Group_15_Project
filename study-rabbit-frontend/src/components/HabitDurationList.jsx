@@ -7,7 +7,9 @@ function HabitDurationList({
     selectedHabitDate, 
     onSelectDate, 
     onCloseForm, 
-    onAddDuration }) {
+    onAddDuration,
+    loading = false
+   }) {
 
   // Convert total minutes into hours and minutes
   function formatDuration(totalMinutes) {
@@ -67,10 +69,14 @@ function HabitDurationList({
                 color={habit.color}
                 durationEntries={habitEntries}
                 selectedDate={selectedDate}
-                onSelectDate={(date) => onSelectDate(habit.id, date)}
+                onSelectDate={(date) => {
+                  if (!loading) {
+                    onSelectDate(habit.id, date);
+                  }
+                }}
             />
 
-            {isSelected && (
+            {isSelected && !loading && (
                 <div className="habit-selected-form">
 
                     {/* Display previously recorded sessions */}
@@ -103,15 +109,22 @@ function HabitDurationList({
                         selectedDate={selectedDate}
                         onAddDuration={onAddDuration}
                         onCloseForm={onCloseForm}
+                        loading={loading}
                     />
                 </div>
             )}
 
-            <p>
-              Total time spent: {formatDuration(totalDuration)}
-            </p>
+            {loading ? (
+                <p>Loading recorded durations...</p>
+            ) : (
+                <>
+                    <p>
+                        Total time spent: {formatDuration(totalDuration)}
+                    </p>
 
-            <p>Recorded entries: {habitEntries.length}</p>
+                    <p>Recorded entries: {habitEntries.length}</p>
+                </>
+            )}
           </article>
         );
       })}

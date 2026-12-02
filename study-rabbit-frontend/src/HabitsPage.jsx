@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import HabitTracker from './pages/HabitTracker'
+import './HabitsPage.css'
 
 const defaultColor = '#5275a8'
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' })
@@ -43,7 +45,7 @@ function HabitForm({ habit, onSave, onCancel }) {
   }
 
 return (
-    <form onSubmit={submit}>
+    <form className="habit-management-form" onSubmit={submit}>
       <label>Habit name <input name="name" defaultValue={habit?.name ?? ''} placeholder="e.g. Review lecture notes" required autoFocus={Boolean(habit)} /></label>{' '}
       <label>Start month <input type="month" name="startMonth" defaultValue={habit?.startMonth ?? ''} placeholder="YYYY-MM" required /></label>{' '}
       <label>End month <input type="month" name="endMonth" defaultValue={habit?.endMonth ?? ''} placeholder="YYYY-MM" required /></label>{' '}
@@ -72,15 +74,15 @@ export default function HabitsPage() {
   }
 
   return (
-    <main>
+    <main className="habits-page">
       <h1>My Habits</h1>
       <HabitForm onSave={addHabit} />
       {habits.length === 0 ? (
         <p>You haven’t added any habits yet.</p>
       ) : (
-        <ul>
+        <ul className="habit-management-list">
           {habits.map(habit => (
-            <li key={habit.id}>
+            <li className = "habit-management-item" key={habit.id}>
               {editingId === habit.id ? (
                 <HabitForm habit={habit} onSave={saveHabit} onCancel={() => setEditingId(null)} />
               ) : (
@@ -105,6 +107,8 @@ export default function HabitsPage() {
           ))}
         </ul>
       )}
+
+      <HabitTracker habits={habits} />
     </main>
   )
 }

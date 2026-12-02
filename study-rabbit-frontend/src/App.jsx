@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import HabitsPage from './HabitsPage'
+import studyRabbitLogo from './assets/study-rabbit-logo.webp'
+import Navbar from './components/Navbar'
 import Studytimer from './Studytimer'
 import RegisterPage from './RegisterPage'
 
@@ -25,7 +27,12 @@ export default function App() {
   }
 
   if (page === 'habits') {
-    return <HabitsPage />
+    return (
+      <>
+        <Navbar />
+        <HabitsPage />
+      </>
+    )
   }
 
   if (page === 'timer') {
@@ -33,9 +40,14 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Study Rabbit</h1>
-      <h2>Log in</h2>
+    <main className="login-page">
+      <img 
+        src={studyRabbitLogo}
+        alt="Study Rabbit Logo"
+        className="study-rabbit-logo"
+      />
+
+      <h1>Log in</h1>
 
       <form onSubmit={handleLogin}>
         <p>

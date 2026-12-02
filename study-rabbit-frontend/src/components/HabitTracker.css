@@ -1,0 +1,223 @@
+/* =========================================
+   Habit Tracker Layout
+   ========================================= */
+
+.habit-tracker {
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.habit-tracker > h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.habit-tracker > p {
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+
+/* =========================================
+   Habit Cards
+   ========================================= */
+
+.habit-duration-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.habit-card {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.habit-card > h3 {
+  font-size: 26px;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.habit-card > p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.habit-card > p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   Responsive Layout
+   ========================================= */
+
+@media (max-width: 600px) {
+  .habit-tracker {
+    padding: 20px 12px;
+  }
+
+  .habit-card {
+    padding: 16px;
+  }
+
+  .habit-tracker > h2 {
+    font-size: 26px;
+  }
+
+  .habit-card > h3 {
+    font-size: 22px;
+  }
+}
+
+/* =========================================
+   Selected Date Panel
+   ========================================= */
+
+.habit-selected-form {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin: 20px 0;
+}
+
+.heatmap-selected-date {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.heatmap-selected-date h4 {
+  color: var(--accent);
+}
+
+.heatmap-selected-date p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+
+/* =========================================
+   Recorded Sessions
+   ========================================= */
+
+.selected-date-entries {
+  margin-bottom: 24px;
+}
+
+.selected-date-entries h4 {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.selected-date-entries p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.selected-duration-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.selected-duration-entry p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   Duration Recording Form
+   ========================================= */
+
+.habit-duration-form {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.habit-duration-form h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.habit-duration-form form {
+  max-width: 600px;
+}
+
+.habit-duration-form form > div {
+  margin-bottom: 16px;
+}
+
+.habit-duration-form label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.habit-duration-form input,
+.habit-duration-form select,
+.habit-duration-form textarea {
+  width: 100%;
+}
+
+.habit-duration-form textarea {
+  min-height: 100px;
+}
+
+.habit-duration-form button {
+  margin-right: 12px;
+  margin-bottom: 8px;
+}
+
+.habit-duration-form button[type="button"] {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.habit-duration-form button[type="button"]:hover {
+  background: var(--accent-bg);
+}
+
+@media (max-width: 600px) {
+  .habit-selected-form {
+    padding: 16px;
+  }
+
+  .habit-duration-form button {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* =========================================
+   Habit Activity Summary
+   ========================================= */
+
+.habit-card > p:first-of-type {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 20px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.habit-card > p:last-of-type {
+  color: var(--text-muted);
+  font-size: 13px;
+}

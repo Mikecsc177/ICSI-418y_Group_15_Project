@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import HabitsPage from './HabitsPage'
-
+import Studytimer from './Studytimer'
 import RegisterPage from './RegisterPage'
 
 export default function App() {
@@ -26,6 +26,10 @@ export default function App() {
 
   if (page === 'habits') {
     return <HabitsPage />
+  }
+
+  if (page === 'timer') {
+    return <Studytimer />
   }
 
   return (
@@ -71,6 +75,10 @@ export default function App() {
 
       <button type="button" onClick={() => setPage('habits')}>
         Preview My Habits
+      </button>
+
+      <button type="button" onClick={() => setPage('timer')}>
+        Preview Study Timer
       </button>
     </main>
   )

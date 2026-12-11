@@ -23,7 +23,7 @@ const pw = 'password123';
     ]);
   }
   const u = await User.create({ email, passwordHash: await bcrypt.hash(pw, 10) });
-  const h = await Habit.insertMany([``
+  const h = await Habit.insertMany([
     { user: u._id, name: 'Read textbook', color: '#211f1f', startMonth: '2026-09', endMonth: '2026-12' },
     { user: u._id, name: 'Practice problems', color: '#691187', startMonth: '2026-09' },
     { user: u._id, name: 'Review notes' },

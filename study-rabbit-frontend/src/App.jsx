@@ -4,6 +4,7 @@ import studyRabbitLogo from './assets/study-rabbit-logo.webp'
 import Navbar from './components/Navbar'
 import Studytimer from './Studytimer'
 import RegisterPage from './RegisterPage'
+import StudyTips from './pages/StudyTips'
 
 export default function App() {
   const [message, setMessage] = useState('')
@@ -68,6 +69,15 @@ export default function App() {
     );
   }
 
+  if (page === 'tips') {
+    return (
+      <>
+        <Navbar currentPage={page} onNavigate={setPage} />
+        <StudyTips />
+      </>
+    )
+  }
+
   return (
     <main className="login-page">
       <img 
@@ -120,6 +130,10 @@ export default function App() {
 
       <button type="button" onClick={() => setPage('timer')}>
         Preview Study Timer
+      </button>
+
+      <button type="button" onClick={() => setPage('tips')}>
+        Preview Study Tips
       </button>
     </main>
   )

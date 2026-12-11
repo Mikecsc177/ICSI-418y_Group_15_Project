@@ -318,22 +318,16 @@ export default function Studytimer({ onSessionEnd }) {
 
         {/* Animated rabbit */}
         <div className="timer__mascot">
-          <img
-            className="timer__rabbit"
-            src={
-              status === 'idle' || status === 'paused'
-                ? idleRabbit
-                : currentPhase?.kind === 'break' || status === 'done'
-                  ? breakRabbit
-                  : thinkRabbit
-            }
-            alt={
-              status === 'idle' || status === 'paused'
-                ? 'Rabbit relaxing'
-                : currentPhase?.kind === 'break' || status === 'done'
-                  ? 'Rabbit enjoying a break'
-                  : 'Rabbit concentrating'
-            }
+         <img
+              className="timer__rabbit"
+              src={
+                  status === "idle" || status === "paused"
+                      ? idleRabbit
+                      : currentPhase?.kind === "break" || status === "done"
+                      ? breakRabbit
+                      : thinkRabbit
+              }
+              alt="Study Rabbit mascot"
           />
         </div>
 

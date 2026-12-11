@@ -344,8 +344,4 @@
     .timer__mode span {
         transition: none;
     }
-
-    .timer__rabbit {
-        visibility: hidden;
-    }
 }

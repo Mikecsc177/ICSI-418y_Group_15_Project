@@ -82,88 +82,111 @@ function HabitDurationForm({
     setNotes("");
   }
 
-  return (
+    return (
     <section className="habit-duration-form">
-      <h2>Record Habit Duration</h2>
 
-      <form onSubmit={handleSubmit}
+      <h4>Record Habit Duration</h4>
+
+      <form
+        onSubmit={handleSubmit}
         onChange={() => {
-           setSuccess(""); 
-           setError("");
+          setSuccess("");
+          setError("");
         }}
       >
-        <div>
-          <label htmlFor="habit">Select Habit</label>
-          <select
-            id="habit"
-            value={habitId}
-            onChange={(event) => setHabitId(event.target.value)}
-            disabled={!!selectedHabit || saving}
-            required
-          >
-            <option value="">Select a habit</option>
 
-            {habits.map((habit) => (
-              <option key={habit.id} value={habit.id}>
-                {habit.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="date">Date</label>
-          <input
-            id="date"
-            type="date"
-            value={date}
-            max={today}
-            onChange={(event) => setDate(event.target.value)}
-            disabled={!!selectedDate || saving}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="duration">Duration (minutes)</label>
-          <input
-            id="duration"
-            type="number"
-            min="1"
-            step="1"
-            placeholder="Enter minutes"
-            value={duration}
-            onChange={(event) => setDuration(event.target.value)}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="notes">Notes (optional)</label>
-          <textarea
-            id="notes"
-            placeholder="Add notes about your activity"
-            value={notes}
-            onChange={(event) => setNotes(event.target.value)}
-          />
-        </div>
-
-        <button type="submit" disabled={saving}>
-            {saving ? "Saving..." : "Record Duration"}
-        </button>
-
-        {onCloseForm && (
-            <button
-                type="button"
-                onClick={onCloseForm}
-                disabled={saving}
+        {/* Only display habit selection if no habit is selected */}
+        {!selectedHabit && (
+          <div>
+            <label htmlFor="habit">Select Habit</label>
+            <select
+              id="habit"
+              value={habitId}
+              onChange={(event) => setHabitId(event.target.value)}
+              disabled={saving}
+              required
             >
-                Cancel
-            </button>
+              <option value="">Select a habit</option>
+
+              {habits.map((habit) => (
+                <option key={habit.id} value={habit.id}>
+                  {habit.name}
+                </option>
+              ))}
+            </select>
+          </div>
         )}
+
+        {/* Only display date selection if no date is selected */}
+        {!selectedDate && (
+          <div>
+            <label htmlFor="date">Date</label>
+            <input
+              id="date"
+              type="date"
+              value={date}
+              max={today}
+              onChange={(event) => setDate(event.target.value)}
+              disabled={saving}
+              required
+            />
+          </div>
+        )}
+
+        {/* Compact duration and notes fields */}
+        <div className="duration-form-fields">
+
+          <div className="duration-input-field">
+            <label htmlFor="duration">Duration (minutes)</label>
+            <input
+              id="duration"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Enter minutes"
+              value={duration}
+              onChange={(event) => setDuration(event.target.value)}
+              disabled={saving}
+              required
+            />
+          </div>
+
+          <div className="duration-notes-field">
+            <label htmlFor="notes">Notes (optional)</label>
+            <textarea
+              id="notes"
+              rows="2"
+              placeholder="Add a note..."
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+              disabled={saving}
+            />
+          </div>
+
+        </div>
+
+        {/* Form buttons */}
+        <div className="duration-form-actions">
+
+          <button type="submit" disabled={saving}>
+            {saving ? "Saving..." : "Record Duration"}
+          </button>
+
+          {onCloseForm && (
+            <button
+              type="button"
+              onClick={onCloseForm}
+              disabled={saving}
+            >
+              Cancel
+            </button>
+          )}
+
+        </div>
 
         {error && <p role="alert">{error}</p>}
         {success && <p role="status">{success}</p>}
+
       </form>
     </section>
   );

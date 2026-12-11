@@ -14,9 +14,20 @@
     gap: 24px;
 }
 
-.navbar-brand {
+/* Logo button */
+
+.navbar .navbar-brand {
     display: flex;
     align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    width: auto;
+    cursor: pointer;
 }
 
 .navbar-logo {
@@ -26,23 +37,62 @@
     object-fit: contain;
 }
 
+/* Navigation links */
+
 .navbar-links {
     display: flex;
     align-items: center;
     gap: 28px;
 }
 
-.navbar-link {
+.navbar .navbar-link {
+    background: transparent;
     color: var(--text-muted);
     font-size: 15px;
     font-weight: 500;
     padding: 10px 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    width: auto;
+    min-width: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
 }
 
-.navbar-active {
+/* Hover and click states */
+
+.navbar .navbar-brand:hover,
+.navbar .navbar-brand:active,
+.navbar .navbar-link:hover,
+.navbar .navbar-link:active {
+    background: transparent !important;
+    box-shadow: none;
+    transform: none;
+}
+
+.navbar .navbar-link:hover {
+    color: var(--accent) !important;
+}
+
+/* Currently selected page */
+
+.navbar .navbar-link.navbar-active {
     color: var(--accent);
     border-bottom: 2px solid var(--accent);
 }
+
+/* Keyboard accessibility */
+
+.navbar .navbar-brand:focus-visible,
+.navbar .navbar-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* Responsive layout */
 
 @media (max-width: 600px) {
     .navbar-inner {
@@ -60,7 +110,7 @@
         flex-wrap: wrap;
     }
 
-    .navbar-link {
+    .navbar .navbar-link {
         font-size: 13px;
     }
 }

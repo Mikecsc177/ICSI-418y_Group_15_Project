@@ -53,7 +53,7 @@ export default function App() {
   if (page === 'habits') {
     return (
       <>
-        <Navbar />
+        <Navbar currentPage={page} onNavigate={setPage} />
         <HabitsPage />
       </>
     )
@@ -62,7 +62,7 @@ export default function App() {
   if (page === 'timer') {
     return (
       <>
-      <Navbar />
+      <Navbar currentPage={page} onNavigate={setPage} />
       <Studytimer />
       </>
     );

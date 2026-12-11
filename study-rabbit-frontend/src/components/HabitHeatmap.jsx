@@ -184,16 +184,6 @@ function HabitHeatmap({
 
         <span>More</span>
     </div>
-
-    {selectedDate && (
-        <div className="heatmap-selected-date">
-            <h4>Selected Date: {selectedDate}</h4>
-            <p>
-                Total time recorded: {getDailyDuration(selectedDate)} minutes
-            </p>
-        </div>
-    )}
-
   </section>
   );
 }

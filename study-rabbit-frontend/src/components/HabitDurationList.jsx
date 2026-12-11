@@ -81,10 +81,19 @@ function HabitDurationList({
 
                     {/* Display previously recorded sessions */}
                     <div className="selected-date-entries">
-                        <h4>Recorded Sessions — {selectedDate}</h4>
+                        <h4>{selectedDate}</h4>
+                        <p className="selected-date-total">
+                            Total recorded:{" "}
+                            {formatDuration(
+                                selectedDateEntries.reduce(
+                                    (total, entry) => total + entry.duration,
+                                    0
+                                )
+                            )}
+                        </p>
 
                         {selectedDateEntries.length === 0 ? (
-                            <p>No durations recorded for this date.</p>
+                            <p className="no-recorded-sessions">No recorded sessions yet.</p>
                         ) : (
                             selectedDateEntries.map((entry) => (
                                 <div

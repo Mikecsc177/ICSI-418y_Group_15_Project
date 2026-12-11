@@ -306,58 +306,17 @@ export default function Studytimer({ onSessionEnd }) {
 
   const currentPhase = plan ? plan.phases[phaseIndex] : null
 
-  return (
+    return (
     <main className="timer">
       <h1>Study Timer</h1>
 
+      <p className="timer__subtitle">
+        A little progress every day.
+      </p>
+
       <form className="timer__form" onSubmit={handleStart} noValidate>
-        <div className="timer__settings">
-          <h2>Timer Settings</h2>
-          <fieldset className="timer__modes" disabled={isActive}>
-            <legend>Mode</legend>
-            <div className="timer__mode-options">
-              {TIMER_MODES.map(option => (
-                <label key={option.id} className="timer__mode">
-                  <input
-                    type="radio"
-                    name="timer-mode"
-                    value={option.id}
-                    checked={modeId === option.id}
-                    onChange={() => handleModeChange(option.id)}
-                  />
-                  <span>{option.label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        <p className="timer__mode-hint">{mode.description}</p>
 
-        <div className="timer__fields">
-          {fieldKeys.map(key => (
-            <NumberField
-              key={key}
-              id={`timer-${key}`}
-              field={FIELDS[key]}
-              value={inputs[key]}
-              onChange={value => setInput(key, value)}
-              disabled={isActive}
-              error={errors[key]}
-            />
-          ))}
-        </div>
-        </div>
-
-        <p className="timer__phase">{phaseText(currentPhase, plan ? plan.rounds : 0)}</p>
-
-        <div className = "timer__display">
-        <p
-          role="timer"
-          aria-label="Time remaining"
-          className={`timer__clock${status === 'done' ? ' timer__clock--done' : ''}`}
-        >
-          {formatTime(clockMs)}
-        </p>
-
+        {/* Animated rabbit */}
         <div className="timer__mascot">
           <img
             className="timer__rabbit"
@@ -377,35 +336,135 @@ export default function Studytimer({ onSessionEnd }) {
             }
           />
         </div>
-        </div>
 
-        <div className="timer__actions">
-          {!isActive && (
-            <button type="submit" className="timer__primary">
-              Start timer
-            </button>
-          )}
-          {status === 'running' && (
-            <button type="button" className="timer__primary" onClick={handlePause}>
-              Pause
-            </button>
-          )}
-          {status === 'paused' && (
-            <button type="button" className="timer__primary" onClick={handleResume}>
-              Resume
-            </button>
-          )}
-          {isActive && (
-            <button type="button" onClick={() => endSession('stopped')}>
+        {/* Main timer card */}
+        <div className="timer__card">
+
+          {/* Countdown display */}
+          <div className="timer__display">
+
+            <p className="timer__phase">
+              {phaseText(currentPhase, plan ? plan.rounds : 0)}
+            </p>
+
+            <p
+              role="timer"
+              aria-label="Time remaining"
+              className={`timer__clock${
+                status === 'done' ? ' timer__clock--done' : ''
+              }`}
+            >
+              {formatTime(clockMs)}
+            </p>
+
+            <p className="timer__motivation">
+              {status === 'idle'
+                ? 'Ready to focus?'
+                : status === 'paused'
+                  ? 'Take your time.'
+                  : status === 'done'
+                    ? 'Great work! You did it.'
+                    : currentPhase?.kind === 'break'
+                      ? 'A little rest goes a long way.'
+                      : "Stay focused. You've got this!"}
+            </p>
+
+          </div>
+
+          {/* Timer controls */}
+          <div className="timer__actions">
+
+            {!isActive && (
+              <button type="submit" className="timer__primary">
+                Start
+              </button>
+            )}
+
+            {status === 'running' && (
+              <button
+                type="button"
+                className="timer__primary"
+                onClick={handlePause}
+              >
+                Pause
+              </button>
+            )}
+
+            {status === 'paused' && (
+              <button
+                type="button"
+                className="timer__primary"
+                onClick={handleResume}
+              >
+                Resume
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="timer__stop"
+              disabled={!isActive}
+              onClick={() => endSession('stopped')}
+            >
               Stop
             </button>
+
+          </div>
+
+          {/* Settings only visible when timer is inactive */}
+          {!isActive && (
+            <div className="timer__settings">
+
+              <h2>Timer Settings</h2>
+
+              <fieldset className="timer__modes">
+                <legend>Mode</legend>
+
+                <div className="timer__mode-options">
+                  {TIMER_MODES.map(option => (
+                    <label
+                      key={option.id}
+                      className="timer__mode"
+                    >
+                      <input
+                        type="radio"
+                        name="timer-mode"
+                        value={option.id}
+                        checked={modeId === option.id}
+                        onChange={() => handleModeChange(option.id)}
+                      />
+
+                      <span>{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div className="timer__fields">
+                {fieldKeys.map(key => (
+                  <NumberField
+                    key={key}
+                    id={`timer-${key}`}
+                    field={FIELDS[key]}
+                    value={inputs[key]}
+                    onChange={value => setInput(key, value)}
+                    disabled={isActive}
+                    error={errors[key]}
+                  />
+                ))}
+              </div>
+
+            </div>
           )}
+
         </div>
 
+        {/* Session notifications */}
         <p role="status" className="timer__notice">
           {notice}
         </p>
-      </form>     
+
+      </form>
     </main>
   )
 }
